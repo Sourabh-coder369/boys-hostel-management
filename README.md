@@ -1,41 +1,61 @@
-# Boys Hostel Management System
+# Boys Hostel Management System 🏢
 
-A full-stack hostel management system built with React, Express.js, and SQLite. Features student management, room allocation, attendance tracking, and mess billing.
+A full-stack hostel management system built with React, Express.js, and **MySQL**. Features student management, room allocation, attendance tracking, mess billing, **with database triggers, stored procedures, and user-defined functions**.
 
 ## ✨ Features
 - 🔐 **Authentication**: JWT-based admin login
 - 👥 **Student Management**: Add, view, update student records with local guardian info
-- 🏠 **Room Management**: Create rooms, allocate/deallocate students, track occupancy
-- 📝 **Attendance Tracking**: Mark daily attendance, bulk operations, view history
+- 🏠 **Room Management**: Create rooms, allocate/deallocate students, track occupancy (with triggers)
+- 📝 **Attendance Tracking**: Mark daily attendance, bulk operations via stored procedures
 - 🍽️ **Mess Management**: Assign students to mess halls, manage monthly bills
 - 📊 **Dashboard**: Real-time statistics and overview
+- ⚡ **Database Features**: 4 Triggers, 2 Stored Procedures, 3 User-Defined Functions
 
 ## 🛠️ Tech Stack
 - **Frontend**: React 18, React Router 6, Axios, React Toastify
-- **Backend**: Node.js, Express.js, SQLite3, JWT, bcryptjs
-- **Database**: SQLite (lightweight, no installation required)
+- **Backend**: Node.js, Express.js, MySQL2, JWT, bcryptjs
+- **Database**: MySQL 8.0+ (with triggers/procedures/functions)
+
+## 🎓 For Academic Projects
+This project includes **all database features** required for college projects:
+- ✅ **4 Triggers**: Auto-update room occupancy, absence alerts
+- ✅ **2 Stored Procedures**: Add_New_Student, Mark_Bulk_Attendance
+- ✅ **3 Functions**: Get_Room_Status, Total_Pending_Bills, Get_Attendance_Percentage
+- ✅ **Normalized Schema**: 3NF with foreign keys and constraints
+
+📖 **See [MYSQL_SETUP.md](MYSQL_SETUP.md) for complete MySQL setup**
+📖 **See [DATABASE_FEATURES.md](DATABASE_FEATURES.md) for all database features**
 
 ## 📋 Prerequisites
 - **Node.js** 18+ ([Download](https://nodejs.org/))
+- **MySQL** 8.0+ ([Download](https://dev.mysql.com/downloads/mysql/))
 - **npm** (comes with Node.js)
 - **Git** ([Download](https://git-scm.com/))
 
 ## 🚀 Quick Start
 
-### For Mac/Linux Users
+### **📱 For Mac M2 Users - See [QUICKSTART_MAC.md](QUICKSTART_MAC.md)**
+
+### For Windows/Linux Users
 
 1. **Clone the repository**
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Sourabh-coder369/boys-hostel-management.git
 cd boys-hostel-management
 ```
 
-2. **Setup Backend**
+2. **Install & Start MySQL**
+   - Install MySQL 8.0+
+   - Start MySQL service
+   - Note your root password
+
+3. **Setup Backend**
 ```bash
 cd backend
 npm install
 cp .env.example .env
-npm run seed:demo
+# Edit .env and add your MySQL password
+npm run seed:mysql
 npm run dev
 ```
 Backend will run on http://localhost:5000

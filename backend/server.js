@@ -2,8 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
 const path = require('path');
-const db = require('./database/schema');
-const seedDatabase = require('./database/seed');
+const { pool, testConnection } = require('./database/mysql');
 
 // Load environment variables
 dotenv.config();
@@ -57,14 +56,16 @@ const PORT = process.env.PORT || 5000;
 // Start server
 app.listen(PORT, async () => {
   console.log(`Server running on port ${PORT}`);
-  console.log(`Environment: ${process.env.NODE_ENV}`);
+  console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
   
-  // Seed database with default data
+  // Test MySQL connection
   try {
-    await seedDatabase();
-    console.log('Server is ready to accept requests');
+    await testConnection();
+    console.log('✓ MySQL database connected successfully');
+    console.log('✓ Server is ready to accept requests');
   } catch (error) {
-    console.error('Error during database seeding:', error);
+    console.error('❌ Error connecting to MySQL:', error.message);
+    console.error('Please ensure MySQL is running and credentials in .env are correct');
   }
 });
 
@@ -79,16 +80,15 @@ process.on('uncaughtException', (error) => {
 });
 
 // Handle graceful shutdown
-process.on('SIGINT', () => {
+process.on('SIGINT', async () => {
   console.log('\nShutting down gracefully...');
-  db.close((err) => {
-    if (err) {
-      console.error('Error closing database:', err.message);
-    } else {
-      console.log('Database connection closed');
-    }
-    process.exit(0);
-  });
+  try {
+    await pool.end();
+    console.log('MySQL connection pool closed');
+  } catch (err) {
+    console.error('Error closing MySQL pool:', err.message);
+  }
+  process.exit(0);
 });
 
 module.exports = app;
