@@ -307,4 +307,3 @@ For educational and demo purposes.
 
 ---
 
-**Built with ❤️ for hostel management**
